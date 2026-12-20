@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Token Staking Vault — EVM Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">ST</div>
+          <div>
+            <h1>Staking Vault</h1>
+            <p class="subtitle">ERC-20 Time-Based Rewards · Base / Polygon</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="mode-toggle" title="Switch between live MetaMask transactions and simulated demo">
+            <input type="checkbox" id="demoModeToggle" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span id="modeLabel">Demo Mode</span>
+          </label>
+          <span class="chain-pill" id="chainBadge">Base Sepolia</span>
+          <button class="btn btn-primary" id="connectBtn">Connect Wallet</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Estimated APR</span>
+            <strong class="stat-value accent" id="aprValue">42.50%</strong>
+            <span class="stat-meta" id="poolRateMeta">0.01157 DRWD / sec</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Wallet Balance</span>
+            <strong class="stat-value" id="walletBalance">0.00</strong>
+            <span class="stat-meta" id="stakingSymbolMeta">DSTK</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Staked Balance</span>
+            <strong class="stat-value" id="stakedBalance">0.00</strong>
+            <span class="stat-meta" id="totalStakedMeta">TVL: 12,500.00 DSTK</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Pending Rewards</span>
+            <strong class="stat-value green" id="pendingRewards">0.000000</strong>
+            <span class="stat-meta" id="rewardSymbolMeta">DRWD</span>
+          </article>
+        </section>
+
+        <section class="main-grid">
+          <div class="card action-card">
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="stake" role="tab" aria-selected="true">Stake</button>
+              <button class="tab" data-tab="withdraw" role="tab" aria-selected="false">Withdraw</button>
+            </div>
+
+            <div class="input-group">
+              <div class="input-header">
+                <label for="amountInput" id="inputLabel">Amount to stake</label>
+                <button class="link-btn" id="maxBtn" type="button">MAX</button>
+              </div>
+              <div class="input-row">
+                <input
+                  id="amountInput"
+                  type="number"
+                  min="0"
+                  step="any"
+                  placeholder="0.00"
+                  inputmode="decimal"
+                />
+                <span class="token-chip" id="tokenChip">DSTK</span>
+              </div>
+            </div>
+
+            <div class="btn-stack" id="stakeActions">
+              <button class="btn btn-secondary" id="approveBtn" type="button">1. Approve DSTK</button>
+              <button class="btn btn-primary" id="stakeBtn" type="button">2. Stake Tokens</button>
+            </div>
+
+            <div class="btn-stack hidden" id="withdrawActions">
+              <button class="btn btn-primary" id="withdrawBtn" type="button">Withdraw Tokens</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="reward-actions">
+              <button class="btn btn-success" id="claimBtn" type="button">Claim Rewards</button>
+              <button class="btn btn-ghost" id="exitBtn" type="button">Exit (Withdraw All + Claim)</button>
+            </div>
+          </div>
+
+          <div class="side-column">
+            <div class="card">
+              <div class="card-header">
+                <h2>Contract Configuration</h2>
+                <span class="status-dot" id="configStatus">Simulated</span>
+              </div>
+              <p class="help-text">
+                Paste deployed addresses from <code>scripts/deploy.js</code> and toggle off
+                <strong>Demo Mode</strong> to transact via MetaMask.
+              </p>
+
+              <div class="field">
+                <label for="stakingAddressInput">TokenStaking Address</label>
+                <input
+                  id="stakingAddressInput"
+                  type="text"
+                  placeholder="0x..."
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label for="stakingTokenInput">Staking Token (ERC-20)</label>
+                <input
+                  id="stakingTokenInput"
+                  type="text"
+                  placeholder="0x..."
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label for="rewardTokenInput">Reward Token (ERC-20)</label>
+                <input
+                  id="rewardTokenInput"
+                  type="text"
+                  placeholder="0x..."
+                  spellcheck="false"
+                />
+              </div>
+              <button class="btn btn-secondary full-width" id="applyConfigBtn" type="button">
+                Apply Contract Config
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Activity Log</h2>
+                <button class="link-btn" id="clearLogBtn" type="button">Clear</button>
+              </div>
+              <ul class="log-list" id="activityLog"></ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Built with Solidity 0.8.24 · Hardhat · ethers.js v6</span>
+        <span id="walletStatus">Not connected</span>
+      </footer>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

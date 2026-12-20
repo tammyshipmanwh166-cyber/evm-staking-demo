@@ -1,0 +1,21 @@
+{
+  "name": "evm-staking-demo",
+  "version": "1.0.0",
+  "description": "Production-style ERC-20 Token Staking platform (Solidity 0.8.24 + Hardhat + MetaMask/ethers.js v6 UI)",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "verify:math": "node test/math.verify.mjs",
+    "deploy:local": "hardhat run scripts/deploy.js --network hardhat",
+    "deploy:base-sepolia": "hardhat run scripts/deploy.js --network baseSepolia",
+    "deploy:polygon-amoy": "hardhat run scripts/deploy.js --network polygonAmoy",
+    "deploy:base": "hardhat run scripts/deploy.js --network base",
+    "deploy:polygon": "hardhat run scripts/deploy.js --network polygon"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.10"
+  }
+}
